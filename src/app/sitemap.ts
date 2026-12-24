@@ -1,19 +1,26 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPostIds } from "@/lib/posts";
 
 export const revalidate = 3600; // refresh every hour
 
 const BASE_URL = "https://techinsight.site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPosts();
+  const rawPosts = await getAllPostIds();
 
-  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.updated_at || post.date || post.created_at || Date.now()),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const postEntries: MetadataRoute.Sitemap = rawPosts.map((item: any) => {
+    const slug =
+      typeof item === "string"
+        ? item
+        : item.slug ?? item.id ?? item.params?.slug ?? item.params?.id;
+
+    return {
+      url: `${BASE_URL}/blog/${slug}`,
+      lastModified: new Date(item?.updated_at || item?.date || item?.created_at || Date.now()),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    };
+  });
 
   const staticEntries: MetadataRoute.Sitemap = [
     {
