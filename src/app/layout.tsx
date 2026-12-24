@@ -28,7 +28,7 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'TechInsight - Where engineers share what they\'s learned',
+  title: "TechInsight - Where engineers share what they've learned",
   description:
     'Practical threads from working engineers: backend, platform, and ML. No fluff, no hype — just hard-won knowledge you can apply today.',
   icons: {
@@ -145,6 +145,12 @@ export default function RootLayout({
             strategy="afterInteractive"
           />
         )}
+        <Script
+          id="adsterra-social-bar"
+          src="https://bauval.org/14/63590f1af2137a4a6f3b204a7bac6e90"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
