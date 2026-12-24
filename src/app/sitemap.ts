@@ -1,32 +1,19 @@
 import type { MetadataRoute } from "next";
-import { createClient } from "@supabase/supabase-js";
+import { getAllPosts } from "@/lib/posts";
 
-// Refresh automatically every hour (use 0 or force-dynamic for instant updates)
-export const revalidate = 3600;
+export const revalidate = 3600; // refresh every hour
 
 const BASE_URL = "https://techinsight.site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const posts = await getAllPosts();
 
-  // Adjust "posts" and column names if your Supabase table is named differently
-  const { data: posts, error } = await supabase
-    .from("posts")
-    .select("slug, updated_at, created_at")
-    .order("created_at", { ascending: false });
-
-  const postEntries: MetadataRoute.Sitemap =
-    !error && posts
-      ? posts.map((post) => ({
-          url: `${BASE_URL}/blog/${post.slug}`,
-          lastModified: new Date(post.updated_at || post.created_at),
-          changeFrequency: "weekly",
-          priority: 0.8,
-        }))
-      : [];
+  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.updated_at || post.date || post.created_at || Date.now()),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
 
   const staticEntries: MetadataRoute.Sitemap = [
     {
