@@ -104,6 +104,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Fonts are handled by Tailwind/next/font. */}
+        <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="327145"
+          async
+          data-cfasync="false"
+        />
 
         {/* Google Tag Manager */}
         <GoogleTagManager />
